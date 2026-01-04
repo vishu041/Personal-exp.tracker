@@ -1,0 +1,82 @@
+{
+  "name": "personal-expense-tracker",
+  "version": "1.0.0",
+  "description": "A comprehensive personal expense tracker built with MERN stack",
+  "main": "backend/server.js",
+  "scripts": {
+    "setup": "npm run setup:root && npm run setup:backend && npm run setup:frontend && npm run setup:env",
+    "setup:root": "npm install",
+    "setup:backend": "cd backend && npm install",
+    "setup:frontend": "cd frontend && npm install", 
+    "setup:env": "node scripts/setup-env.js",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "cd backend && node server.js",
+    "start:frontend": "cd frontend && npx vite --host",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && nodemon server.js",
+    "dev:frontend": "cd frontend && npx vite --host",
+    "build": "cd frontend && npm run build",
+    "build:backend": "echo 'Backend build not required for Node.js'",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "health-check": "node scripts/health-check.js",
+    "reset": "npm run clean && npm run setup",
+    "clean": "rimraf node_modules backend/node_modules frontend/node_modules",
+    "mongodb:start": "mongod --dbpath ./data/db",
+    "postinstall": "npm run setup:backend && npm run setup:frontend"
+  },
+  "keywords": [
+    "expense-tracker",
+    "personal-finance",
+    "mern-stack",
+    "mongodb",
+    "express",
+    "react",
+    "nodejs",
+    "financial-management"
+  ],
+  "author": "Personal Expense Tracker Team",
+  "license": "MIT",
+  "dependencies": {
+    "@heroicons/react": "^2.2.0",
+    "axios": "^1.11.0",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^4.18.2",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.18.1",
+    "morgan": "^1.10.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-hook-form": "^7.62.0",
+    "react-hot-toast": "^2.6.0",
+    "react-router-dom": "^7.8.2",
+    "recharts": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.10",
+    "postcss": "^8.5.6",
+    "rimraf": "^6.0.1",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.5"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/personal-expense-tracker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/personal-expense-tracker/issues"
+  },
+  "homepage": "https://github.com/your-username/personal-expense-tracker#readme"
+}
